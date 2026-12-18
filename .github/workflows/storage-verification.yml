@@ -23,11 +23,12 @@ jobs:
       - name: Syntax-check production modules
         run: |
           node --check worker/src/index.js
+          node --check worker/theme/worker.js
           node --check public/app.js
           node --check tools/transcribe/projects/api.js
           node --check tools/transcribe/projects/ui.js
           node --check tools/transcribe/runtime/worker.js
       - name: Test Online persistence and auth
-        run: node --test worker/tests/auth.test.mjs
+        run: node --test worker/tests/auth.test.mjs worker/tests/policy.test.mjs
       - name: Test Transcribe D1/R2 storage and isolation
         run: node --test tools/transcribe/tests/projects.test.mjs
