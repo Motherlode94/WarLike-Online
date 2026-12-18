@@ -1,0 +1,9 @@
+{
+  "name": "warlike-online",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Réseau social WarLike, relié aux comptes de WarLike Server",
+  "scripts": {
+    "test": "node --test worker/tests/*.test.mjs tools/transcribe/tests/*.test.mjs"
+  }
+}

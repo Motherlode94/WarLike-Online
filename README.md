@@ -44,3 +44,7 @@ node --test worker/tests/auth.test.mjs
 ```
 
 Ne placer aucun mot de passe, jeton ou secret dans le dépôt.
+
+## Version et politique de sécurité
+
+Version 0.1.0 (`package.json`). Les pages HTML sont servies par le Worker avec une politique de sécurité posée dans `worker/theme/worker.js` : scripts de ce site uniquement, aucune connexion vers un autre site. **Elle ne prend effet qu'au prochain déploiement du Worker**, qui se fait à part de la fusion. `npm test` lance les tests du Worker, dont `worker/tests/policy.test.mjs`.
